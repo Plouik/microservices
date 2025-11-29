@@ -1,0 +1,27 @@
+[
+    {
+            "key": "POSTGRES_DB",
+            "flags": 0,
+            "value": "ZGVtbw=="
+    },
+    {
+            "key": "POSTGRES_TABLE",
+            "flags": 0,
+            "value": "Y291bnRyeQ=="
+    },
+    {
+            "key": "POSTGRES_USER",
+            "flags": 0,
+            "value": "dGVzdA=="
+    },
+    {
+            "key": "POSTGRES_PASSWORD",
+            "flags": 0,
+            "value": "dGVzdA=="
+    },
+    {
+            "key": "POSTGRES_HOST",
+            "flags": 0,
+            "value": "cG9zdGdyZXM="
+    }
+]

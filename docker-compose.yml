@@ -1,4 +1,8 @@
 services:
+  consul:
+    build: consul
+    ports:
+      - 8500:8500
   backend:
     build: backend
     env_file:

@@ -1,10 +1,17 @@
 from flask import Flask
 import os, psycopg2
 import time
+import consul
 
 time.sleep(1)
 
 app = Flask(__name__)
+c = consul.Consul(host='consul', port=8500)
+c.agent.service.register(
+    name='backend',
+    address='backend',
+    port=os.getenv('PORT_BACKEND', 80),
+)
 
 @app.route("/db", methods=['GET'])
 def get_db():
@@ -12,11 +19,12 @@ def get_db():
 
 def get_db_cursor():
   pg_connection_dict = {
-    'dbname': os.getenv('POSTGRES_DB', "Please set POSTGRES_DB"),
-    'user':os.getenv('POSTGRES_USER', "Please set POSTGRES_USER"),
-    'password': os.getenv('POSTGRES_PASSWORD', "Please set POSTGRES_PASSWORD"),
-    'host': os.getenv('POSTGRES_HOST', "Please set POSTGRES_HOST")
+    'dbname': c.kv.get('POSTGRES_DB')[1]["Value"].decode('utf-8'),
+    'user': c.kv.get('POSTGRES_USER')[1]["Value"].decode('utf-8'),
+    'password': c.kv.get('POSTGRES_PASSWORD')[1]["Value"].decode('utf-8'),
+    'host': c.kv.get('POSTGRES_HOST')[1]["Value"].decode('utf-8')
 	}
+  print(pg_connection_dict)
   connection = psycopg2.connect(**pg_connection_dict)
   return connection.cursor()
 
