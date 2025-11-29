@@ -9,6 +9,8 @@ services:
       - .env
     depends_on:
       - postgres
+    deploy:
+      replicas: 2
   nginx:
     build: nginx
     ports:

@@ -11,6 +11,7 @@ c.agent.service.register(
     name='backend',
     address='backend',
     port=os.getenv('PORT_BACKEND', 80),
+    service_id=os.getenv('HOSTNAME')
 )
 
 @app.route("/db", methods=['GET'])
