@@ -10,7 +10,7 @@ services:
     depends_on:
       - postgres
     deploy:
-      replicas: 2
+      replicas: 3
   nginx:
     build: nginx
     ports:
